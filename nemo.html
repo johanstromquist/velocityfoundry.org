@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nemo is an open-source dashboard for running Claude Code and Codex agents as teams on your own Mac or Windows 11 machine. A follow-on to The vibe coder's guide to the galaxy.">
+    <title>Nemo: Direct a Team of AI Agents - Velocity Foundry</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/animations.css">
+    <link rel="stylesheet" href="assets/css/nemo.css">
+</head>
+<body class="nemo-page">
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <a href="index.html" class="nav-logo">
+                <img src="assets/images/logo.png" alt="Velocity Foundry Logo">
+                <span>Velocity Foundry</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="assess.html">Assess</a></li>
+                <li><a href="tools.html">Tools</a></li>
+                <li><a href="book.html">Book</a></li>
+                <li><a href="nemo.html" class="active">Nemo</a></li>
+                <li><a href="blog.html">Blog</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="nemo-hero">
+        <div class="nemo-hero-inner">
+            <div class="fade-in-up">
+                <p class="nemo-kicker">Open source &middot; MIT licence</p>
+                <h1>Nemo: direct a <span>team of AI agents</span> from one dashboard</h1>
+                <p class="nemo-lede">Run Claude Code and Codex side by side, organise agents into teams with a lead and workers, and see their messages, tool calls and files in one place. Nemo runs on your own Mac or Windows 11 machine, using the provider CLIs you have signed in to.</p>
+                <div class="nemo-actions">
+                    <a href="https://github.com/johanstromquist/nemo-public" class="nemo-btn primary" target="_blank" rel="noopener">Get Nemo on GitHub &#8599;</a>
+                    <a href="https://johanstromquist.github.io/nemo-public/" class="nemo-btn ghost" target="_blank" rel="noopener">Watch the video guide &#8599;</a>
+                </div>
+                <p class="nemo-meta">A follow-on to my book, <a href="book.html" class="inline">The vibe coder's guide to the galaxy</a>.</p>
+            </div>
+            <img class="nemo-helmet" src="assets/images/nemo_helmet.webp" alt="Nemo's diving-helmet logo">
+        </div>
+    </header>
+
+    <!-- Why -->
+    <section class="nemo-section">
+        <h2>Why I built it</h2>
+        <p>I wanted to make it easier for more people to try working with a team of agents the way I do. When I have a change to make, I give one agent the brief, have it delegate the implementation, then ask another agent to review the result. I follow the conversation and see what each agent actually did before I decide whether the change is ready. Nemo gives you a dashboard for that workflow.</p>
+        <img class="nemo-illustration" src="assets/images/nemo_launch.png" alt="1950s-style editorial illustration made for the Nemo launch">
+    </section>
+
+    <!-- What it does -->
+    <section class="nemo-section">
+        <h2>What it does</h2>
+        <div class="nemo-cards">
+            <div class="nemo-card">
+                <h3>Run agents side by side</h3>
+                <p>Run Claude Code and Codex agents from local workspaces. In setup, choose a model for each available provider and a default provider for each role.</p>
+            </div>
+            <div class="nemo-card">
+                <h3>Organise them as teams</h3>
+                <p>Create a team with a lead and workers. Ask Nemo Control to build one from a brief, or build it yourself in the dashboard.</p>
+            </div>
+            <div class="nemo-card">
+                <h3>See what each one did</h3>
+                <p>Follow agents&rsquo; chats, tool calls and published files in the dashboard. A team lead can use Nemo&rsquo;s tools to read the saved conversation history of a worker it supervises.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How a team works -->
+    <section class="nemo-section">
+        <h2>How a change moves through a team</h2>
+        <ol class="nemo-flow">
+            <li><strong>Brief</strong>You give the lead the change you want and what counts as done.</li>
+            <li><strong>Delegate</strong>The lead hands the implementation to a worker and the result comes back to it.</li>
+            <li><strong>Review</strong>Another agent reviews the result before you see it as finished.</li>
+            <li><strong>Decide</strong>You read what each agent did and decide whether the change is ready.</li>
+        </ol>
+    </section>
+
+    <!-- Video guide -->
+    <section class="nemo-section" id="videos">
+        <h2>Learn it one task at a time</h2>
+        <p>Thirteen short videos, each with English captions and a link to the written guide. Start with the first two to build Nemo from source and get through setup, then create your first team.</p>
+        <ul class="nemo-videos">
+            <li><a href="https://johanstromquist.github.io/nemo-public/#install" target="_blank" rel="noopener"><span class="num">01</span>Install Nemo from source</a></li>
+            <li><a href="https://johanstromquist.github.io/nemo-public/#setup" target="_blank" rel="noopener"><span class="num">02</span>Set up Nemo</a></li>
+            <li><a href="https://johanstromquist.github.io/nemo-public/#team-control" target="_blank" rel="noopener"><span class="num">03</span>Ask Nemo Control to build a team</a></li>
+            <li><a href="https://johanstromquist.github.io/nemo-public/#team-ui" target="_blank" rel="noopener"><span class="num">04</span>Build a team in the dashboard</a></li>
+            <li><a href="https://johanstromquist.github.io/nemo-public/#mcp" target="_blank" rel="noopener"><span class="num">05</span>Get agents to use Nemo's tools</a></li>
+            <li><a href="https://johanstromquist.github.io/nemo-public/#artefacts" target="_blank" rel="noopener"><span class="num">06</span>Publish and preview an artefact</a></li>
+            <li><a href="https://johanstromquist.github.io/nemo-public/#workspace" target="_blank" rel="noopener"><span class="num">07</span>Set up your workspace and roles</a></li>
+            <li><a href="https://johanstromquist.github.io/nemo-public/#models" target="_blank" rel="noopener"><span class="num">08</span>Change a seat's harness and model</a></li>
+            <li><a href="https://johanstromquist.github.io/nemo-public/#chat" target="_blank" rel="noopener"><span class="num">09</span>Follow a chat through restart</a></li>
+            <li><a href="https://johanstromquist.github.io/nemo-public/#history-access" target="_blank" rel="noopener"><span class="num">10</span>Read a worker's native history</a></li>
+            <li><a href="https://johanstromquist.github.io/nemo-public/#usage" target="_blank" rel="noopener"><span class="num">11</span>Read the Usage tab</a></li>
+            <li><a href="https://johanstromquist.github.io/nemo-public/#compaction" target="_blank" rel="noopener"><span class="num">12</span>Resume after harness compaction</a></li>
+            <li><a href="https://johanstromquist.github.io/nemo-public/#archive" target="_blank" rel="noopener"><span class="num">13</span>Archive and recover older context</a></li>
+        </ul>
+    </section>
+
+    <!-- Requirements -->
+    <section class="nemo-section">
+        <h2>What you need</h2>
+        <div class="nemo-reqs">
+            <ul>
+                <li>macOS or Windows 11</li>
+                <li>Node.js 22.23.5 (npm 10.9.9)</li>
+                <li>A browser</li>
+                <li>At least one installed and signed-in Claude Code or Codex CLI</li>
+                <li>Nemo runs locally. Each agent&rsquo;s model calls go to its configured provider.</li>
+            </ul>
+            <div>
+            <pre>git clone https://github.com/johanstromquist/nemo-public.git
+cd nemo-public
+npm ci
+npm run build
+npm start</pre>
+            <p class="nemo-meta">Keep the terminal open and open the localhost URL Nemo prints.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Closing -->
+    <section class="nemo-section nemo-closing">
+        <h2>Try it on a project of your own</h2>
+        <p>If you do, I would like to hear what you gave the team to do and where you still had to step in.</p>
+        <div class="nemo-actions">
+            <a href="https://github.com/johanstromquist/nemo-public" class="nemo-btn primary" target="_blank" rel="noopener">Nemo on GitHub &#8599;</a>
+            <a href="blog/2026-12-directing-a-team-of-agents.html" class="nemo-btn ghost">Read: Directing a Team of Agents</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>About</h4>
+                    <p>By Johan Strömquist, President & Chief Innovation Officer at SSI Strategy / NDA Group</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: <a href="mailto:johan.stromquist@ssistrategy.com">johan.stromquist@ssistrategy.com</a></p>
+                    <p>LinkedIn: <a href="https://linkedin.com/in/johanstromquist" target="_blank">@johanstromquist</a></p>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="assess.html">Velocity Assessment</a></li>
+                        <li><a href="tools.html">Templates & Tools</a></li>
+                        <li><a href="book.html">The Books</a></li>
+                        <li><a href="nemo.html">Nemo</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <script>document.write(new Date().getFullYear())</script> Johan Strömquist. All rights reserved.</p>
+                <p class="footer-motto">Transform faster. Deliver sooner. Live better.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

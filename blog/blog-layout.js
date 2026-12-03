@@ -18,6 +18,7 @@ const navigationHTML = `
                 <li><a href="../assess.html">Assess</a></li>
                 <li><a href="../tools.html">Tools</a></li>
                 <li><a href="../book.html">Book</a></li>
+                <li><a href="../nemo.html">Nemo</a></li>
                 <li><a href="../blog.html">Blog</a></li>
             </ul>
         </div>
@@ -44,6 +45,7 @@ const footerHTML = `
                         <li><a href="../assess.html">Velocity Assessment</a></li>
                         <li><a href="../tools.html">Templates & Tools</a></li>
                         <li><a href="../book.html">The Book</a></li>
+                        <li><a href="../nemo.html">Nemo</a></li>
                         <li><a href="../blog.html">Blog</a></li>
                     </ul>
                 </div>

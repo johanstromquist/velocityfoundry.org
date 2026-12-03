@@ -61,6 +61,15 @@ function showClockNotice(time) {
 
 const posts = [
     {
+        slug: '2026-12-directing-a-team-of-agents',
+        title: 'Directing a Team of Agents',
+        date: '2026-12-03',
+        publishDate: '2026-12-03T21:30:00+01:00',
+        excerpt: 'How I work with teams of AI agents: one conversation with a control agent, a workflow agreed in advance, and orchestrators that check the work. Why I built Nemo.',
+        readTime: '5 min',
+        image: 'assets/images/nemo_launch.png'
+    },
+    {
         slug: '2027-01-fail-where-someone-will-see-it',
         title: 'Fail Where Someone Will See It',
         date: '2027-01-18',

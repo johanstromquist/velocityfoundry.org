@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="How I work with teams of AI agents: one conversation with a control agent, a workflow agreed in advance, and orchestrators that check the work. Why I built Nemo.">
+    <title>Directing a Team of Agents - Velocity Foundry</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/animations.css">
+    <link rel="stylesheet" href="../assets/css/blog.css">
+</head>
+<body>
+    <!-- Navigation (injected dynamically) -->
+    <div id="blog-nav"></div>
+
+    <!-- Post Hero (injected dynamically from posts.js) -->
+    <div id="blog-hero"></div>
+
+    <!-- Post Content -->
+    <article class="container" style="padding: 0 var(--space-md) var(--space-xl);">
+        <div class="post-nav" style="border-bottom: 2px solid var(--gray-200); padding-bottom: var(--space-sm); margin-bottom: var(--space-lg);" id="blog-top-nav"></div>
+
+        <div class="post-content">
+            <p>While Nemo was being built, a browser test tried to create two teams with the same name. Instead of a clear message, the dashboard showed a raw database error. I asked for it to be fixed. Then I asked a second question: what happens if two agents share a name? A review of the first change to enforce unique agent names found that an older name with extra spaces around it could still collide with a new one once the spaces were trimmed. The change to existing data was corrected before the fix was accepted.</p>
+
+            <p>My part in that was two questions. One agent made the change and a different agent reviewed it, in a way of working that was agreed before the work started, and the corrected change came back when it was ready. That is how I work with agents, and I built <a href="../nemo.html">Nemo</a> to make it easier for more people to work that way.</p>
+
+            <h2>One conversation, a workflow agreed in advance</h2>
+
+            <p>I talk to one agent, the control agent. In Nemo it is called Nemo Control. I give it the goal and the decisions that only I can make. What happens next is agreed in advance: the work goes to a team lead, the lead hands the building to workers, an agent other than the one that built it reviews the result, and the outcome comes back for a decision.</p>
+
+            <p>In Nemo, I write those expectations into the instructions for each role in Settings: what Nemo Control should do with a goal, how a lead runs its team, and what a worker does when its job is to review. Then I give Nemo Control the specific brief in chat. The agents follow their instructions using Nemo&rsquo;s messaging and team tools. Nemo does not force a fixed sequence; the instructions are where the workflow lives.</p>
+
+            <p>I do not brief each worker or follow each step. Directing every agent by hand would turn me into a full-time supervisor of work I set up so that I would not have to supervise it. The orchestrators check the work. I look into a conversation only when I suspect something is wrong, and even then I usually ask an orchestrator to look and tell me what it found.</p>
+
+            <h2>How Nemo is organised</h2>
+
+            <p><strong>Nemo Control.</strong> Each installation has one. With command access, it can create teams and appoint their leads. It can read the saved conversation history of any agent in the installation.</p>
+
+            <p><strong>Team leads.</strong> Each team has one lead. A lead with command access can create workers in its own team. It assigns them work, receives their results, and can read the saved conversation history of its own workers.</p>
+
+            <p><strong>Workers.</strong> Workers do the work and report the result to their lead. A review is work too: the lead can give one worker the job of checking what another worker built. A custom worker role can carry the review instructions.</p>
+
+            <p><strong>The dashboard.</strong> Every agent, team, message, tool call and published file is in one place, with a bar at the top that shows how many agents are working, idle or finished. It is where you check in when something seems off. The work does not need you watching it.</p>
+
+            <p>Nemo runs Claude Code and Codex side by side, on your own Mac or Windows 11 machine, using the provider CLIs you have signed in to. Nemo Control, the leads and the workers can each use either provider.</p>
+
+            <h2>What that lets you do</h2>
+
+            <p><strong>Run several teams at once.</strong> Each team has its own lead, so one piece of work does not wait for another to finish.</p>
+
+            <p><strong>Hand over a goal instead of a list of tasks.</strong> You tell Nemo Control what you want. Splitting it into tasks and assigning them is the leads' job.</p>
+
+            <p><strong>Spend your time on decisions.</strong> The checking is part of the workflow, so your attention goes to the questions only you can answer: what to build, what counts as good enough, and whether a result is ready to use.</p>
+
+            <h2>Try it</h2>
+
+            <p>Nemo is a follow-on to my book, <a href="../book.html">The vibe coder's guide to the galaxy</a>. The code is on <a href="https://github.com/johanstromquist/nemo-public">GitHub</a> under the MIT licence, and you build it from source. The <a href="https://johanstromquist.github.io/nemo-public/">project page</a> has thirteen short videos with captions. The first two show how to build Nemo from source and get through setup. The <a href="https://johanstromquist.github.io/nemo-public/#team-control">third</a> shows Nemo Control creating a team and its lead from a short brief, in a demonstration with simulated providers.</p>
+
+            <h2>What this means</h2>
+
+            <p>More people can now get software built by describing it to an agent. The next step is to have several agents work on it as a team, and that only helps if the person in charge is not the one holding every thread. The work of directing moves earlier: deciding how work flows, who checks it and what counts as done, before anything is built. After that, your job is the decisions.</p>
+
+            <p>If you try Nemo on a project of your own, I would like to hear what you gave the team to do and where you still had to step in.</p>
+
+        </div>
+
+        <!-- Bottom Navigation with Next/Prev (injected dynamically) -->
+        <div class="post-nav" id="blog-bottom-nav"></div>
+    </article>
+
+    <!-- Footer (injected dynamically) -->
+    <div id="blog-footer"></div>
+
+    <!-- Load posts data and layout manager -->
+    <script src="posts.js"></script>
+    <script src="blog-layout.js"></script>
+</body>
+</html>
