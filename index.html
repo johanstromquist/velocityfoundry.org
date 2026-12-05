@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Your organization operates at 5% of its potential. Two books show you how to achieve breakthrough speed with your people.">
-    <title>Velocity Foundry - Transform Faster With Your People</title>
+    <meta name="description" content="You don't need to write code to build software anymore. You do need to know what you want, and whether you got it. The vibe coder's guide to the galaxy by Johan Strömquist.">
+    <title>The vibe coder's guide to the galaxy - Velocity Foundry</title>
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/animations.css">
     <link rel="stylesheet" href="assets/css/icons.css">
+    <link rel="stylesheet" href="assets/css/book.css">
     <link rel="stylesheet" href="assets/css/nemo.css">
 </head>
 <body>
@@ -20,31 +21,139 @@
                 <span>Velocity Foundry</span>
             </a>
             <ul class="nav-menu">
-                <li><a href="assess.html">Assess</a></li>
-                <li><a href="tools.html">Tools</a></li>
-                <li><a href="book.html">Book</a></li>
+                <li><a href="index.html">New Book</a></li>
+                <li><a href="velocity-framework-series.html">Velocity Framework</a></li>
                 <li><a href="nemo.html">Nemo</a></li>
                 <li><a href="blog.html">Blog</a></li>
             </ul>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-image"></div>
-        <div class="hero-overlay">
-            <div class="hero-content fade-in-up">
-                <h1 class="hero-title">Your organization operates at<br><span class="highlight">5% of its potential</span></h1>
-                <div class="hero-time">
-                    <div class="clock" id="current-time"></div>
-                    <p class="time-message" id="time-message"></p>
+    <main>
+    <!-- Featured Book -->
+    <section class="book-hero book-hero--starfield" style="min-height: 78vh; display: flex; align-items: center;">
+        <div class="container">
+            <div class="book-hero-content">
+                <div class="book-cover fade-in-up">
+                    <img src="assets/images/vibe_coder_guide_cover.jpg" alt="The vibe coder's guide to the galaxy paperback cover">
                 </div>
-                <a href="assess.html" class="cta-primary" style="white-space: nowrap;"><span class="hide-mobile">Take the </span>2-Minute Assessment →</a>
+                <div class="book-info fade-in-up" style="animation-delay: 0.15s">
+                    <h1>The vibe coder's guide to the galaxy</h1>
+                    <p class="book-tagline">You don't need to write code to build software anymore. You do need to know what you want, and whether you got it.</p>
+                    <p class="book-author">By Johan Strömquist</p>
+                    <div class="book-actions">
+                        <a class="cta-primary" href="https://www.amazon.com/dp/B0HR65GD3P" target="_blank" rel="noopener noreferrer">Paperback on Amazon</a>
+                        <a class="cta-primary" href="https://www.amazon.com/dp/B0HR5ZCPYT" target="_blank" rel="noopener noreferrer">Kindle on Amazon</a>
+                    </div>
+                </div>
             </div>
         </div>
-
     </section>
 
+    <section id="why-read" class="book-intro-section book-section--white">
+        <div class="container">
+            <h2>Why read it?</h2>
+            <div class="why-read-layout">
+                <p class="why-read-pull">Anyone can now get software built by describing it. The hard part is knowing what to ask for and deciding whether you got it.</p>
+                <div class="why-read-copy">
+                    <p>This book shows how to direct a coding agent without writing code: say what result you want, follow the agent's report, and judge the working result for yourself.</p>
+                    <p>It gives you the vocabulary, tool choices and routines for writing a brief, checking the work, recovering from mistakes, and protecting secrets, data and money.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="what-you-will-learn" class="book-intro-section book-section--gray">
+        <div class="container">
+            <h2>What you will learn</h2>
+            <ul class="book-learning-list">
+                <li><span class="icon icon-target blue" aria-hidden="true"></span><span>State the result you want, set boundaries for the work and decide how you will check it.</span></li>
+                <li><span class="icon icon-book blue" aria-hidden="true"></span><span>Follow an agent's report using plain explanations of common software terms.</span></li>
+                <li><span class="icon icon-tools blue" aria-hidden="true"></span><span>Choose between an app builder, an editor agent and a command-line agent.</span></li>
+                <li><span class="icon icon-clock blue" aria-hidden="true"></span><span>Save a known working version and return to it when a change goes wrong.</span></li>
+                <li><span class="icon icon-checklist blue" aria-hidden="true"></span><span>Judge an agent's report against the result and the steps a user will take.</span></li>
+                <li><span class="icon icon-rock amber" aria-hidden="true"></span><span>Use six principles to check whether a solution works across cases, follows consistent rules, shows what it does, takes one path, reports failures and stays simple.</span></li>
+                <li><span class="icon icon-file blue" aria-hidden="true"></span><span>Write a brief with the result, purpose, boundaries, a way to check completion and what to do if the agent gets stuck.</span></li>
+                <li><span class="icon icon-wrench green" aria-hidden="true"></span><span>Describe a problem with what you did, what you expected, what happened and the exact error.</span></li>
+                <li><span class="icon icon-lock amber" aria-hidden="true"></span><span>Protect secrets, data and money before actions that expose, delete or spend them.</span></li>
+                <li><span class="icon icon-trend green" aria-hidden="true"></span><span>Decide whether another agent's speed and quality are worth its cost and the attention it takes.</span></li>
+                <li><span class="icon icon-zap blue" aria-hidden="true"></span><span>Prepare software for other people to use by understanding where it runs, who can reach it and what it costs.</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="who-its-for" class="book-intro-section book-section--white">
+        <div class="container">
+            <h2>Who it is for</h2>
+            <div class="audience-grid">
+                <article class="audience-card"><span class="icon icon-zap blue" aria-hidden="true"></span><h3>New to software</h3><p>If you've never written software and want to build a real application, this book is for you.</p></article>
+                <article class="audience-card"><span class="icon icon-tools green" aria-hidden="true"></span><h3>Software developers</h3><p>This book is also for software developers adapting their work.</p></article>
+                <article class="audience-card"><span class="icon icon-chart amber" aria-hidden="true"></span><h3>Team leads</h3><p>This book is also for people who lead teams building software with agents.</p></article>
+            </div>
+        </div>
+    </section>
+
+    <section id="about-the-book" class="book-intro-section book-section--navy">
+        <div class="container">
+            <h2>About the book</h2>
+            <div class="book-back-copy">
+                <p>Johan Strömquist has been developing generative-AI applications since early 2023 and coding with agents in earnest since early 2025. This year alone, his fleet of agents and he have contributed more than five and a half million lines of code to professional and personal projects. This book is what he has learned about the part the agents can't do for you: directing them.</p>
+
+                <p>It starts from the beginning. You'll learn the minimum vocabulary you need to follow an agent's report, the three kinds of tools you can choose from, and the save points that let you undo almost anything. Then come the six principles behind most of his corrections, each shown through real episodes of breaking it and fixing it:</p>
+
+                <ul class="principles-grid">
+                    <li>Reduce to primitives</li>
+                    <li>Use few consistent rules</li>
+                    <li>The system shows how it works</li>
+                    <li>One path per job</li>
+                    <li>Never fallback invisibly; always fail loudly</li>
+                    <li>Keep composition simple</li>
+                </ul>
+
+                <p>From there, the book covers the daily work: writing the brief, checking the agent's claims, recovering when things go wrong, and protecting the three things you can't take back, which are secrets, data and money. It ends with growing from one agent to a fleet and shipping software that other people actually use.</p>
+
+                <p>The appendices include thirty-one practical lessons, a plain-words glossary and a starter kit of instructions ready to copy to your own agents.</p>
+
+                <p>Whether you're a curious beginner or a technical leader trying to understand this new way of working, start here. And don't panic.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="book-sequence" class="book-intro-section book-section--gray">
+        <div class="container">
+            <h2>How it relates to the other books</h2>
+            <p><a href="velocity-framework-series.html#framework-books"><em>The Velocity Framework</em></a> was about how organisations can work with AI. <a href="velocity-framework-series.html#on-change"><em>On Change</em></a> was about the people side: change, adoption and habits. This book is the practical one: how you, personally, direct AI agents to build the software you need.</p>
+            <div class="book-sequence-covers" aria-label="The three books">
+                <a href="velocity-framework-series.html#framework-books"><img src="assets/images/Cover.jpg" alt="The Velocity Framework cover"></a>
+                <a href="velocity-framework-series.html#on-change"><img src="assets/images/On_Change_Cover_Kindle.jpg" alt="On Change cover"></a>
+                <a href="velocity-framework-series.html"><img src="assets/images/vibe_coder_guide_cover.jpg" alt="The vibe coder's guide to the galaxy cover"></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about-the-author" class="book-intro-section book-section--white">
+        <div class="container">
+            <h2>About the author</h2>
+            <div class="author-layout">
+                <img src="assets/images/logo.png" alt="Velocity Foundry logo">
+                <div class="author-copy">
+                    <p>Johan Strömquist has worked in the life science industry for almost 30 years, seeing the inside of many pharmaceutical and biotech companies and helping several of them through large changes. He is a certified APMG Change Management Practitioner, President &amp; Chief Innovation Officer at SSI Strategy, and co-founder of Metalmind. He is the author of <a href="velocity-framework-series.html#framework-books"><em>The Velocity Framework</em></a>, on how organisations can work with AI, and <a href="velocity-framework-series.html#on-change"><em>On Change</em></a>, on the people side of change and adoption.</p>
+                    <p>Most of that career has been about getting people and organisations to deliver what they set out to do: saying clearly what is wanted, checking what comes back, and fixing what breaks. Directing coding agents turns out to be the same work. This book is where those two parts of his experience meet.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="buy-the-book" class="book-intro-section book-section--navy book-section--nebula">
+        <div class="container" style="text-align: center;">
+            <h2>Get the book</h2>
+            <div class="book-actions" style="justify-content: center;">
+                <a class="cta-primary" href="https://www.amazon.com/dp/B0HR65GD3P" target="_blank" rel="noopener noreferrer">Paperback on Amazon</a>
+                <a class="cta-primary" href="https://www.amazon.com/dp/B0HR5ZCPYT" target="_blank" rel="noopener noreferrer">Kindle on Amazon</a>
+            </div>
+            <p class="book-details-line">Book details: Paperback, 210 pages, 6 × 9 in; Kindle ebook; ISBN 9798140617936.</p>
+        </div>
+    </section>
     <!-- Nemo Band -->
     <section class="nemo-band">
         <div class="container nemo-band-inner">
@@ -57,76 +166,8 @@
         </div>
     </section>
 
-    <!-- Three Paths Section -->
-    <section class="three-paths">
-        <div class="container">
-            <div class="paths-grid">
-                <div class="path-card fade-in-up" style="animation-delay: 0.1s">
-                    <div class="icon icon-chart large blue"></div>
-                    <h3>Diagnose</h3>
-                    <p>Discover your organization's velocity score and identify your biggest bottleneck.</p>
-                    <a href="assess.html" class="btn-secondary">Take Assessment →</a>
-                </div>
 
-                <div class="path-card fade-in-up" style="animation-delay: 0.2s">
-                    <div class="icon icon-tools large blue"></div>
-                    <h3>Tools</h3>
-                    <p>Download ready-to-use templates and frameworks. No forms, no gates.</p>
-                    <a href="tools.html" class="btn-secondary">Get Tools →</a>
-                </div>
-
-                <div class="path-card fade-in-up" style="animation-delay: 0.3s">
-                    <div class="icon icon-book large blue"></div>
-                    <h3>Learn</h3>
-                    <p>Two books. Complete transformation. The physics and the people.</p>
-                    <a href="book.html" class="btn-secondary">Read Books →</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- The Reality Section -->
-    <section class="reality-section">
-        <div class="container">
-            <div class="reality-content fade-in-up">
-                <h2>The 5% Reality</h2>
-                <div class="stats-grid">
-                    <div class="stat">
-                        <div class="stat-number">42 days</div>
-                        <div class="stat-label">Average protocol amendment time</div>
-                        <div class="stat-actual">Actual work: 90 minutes</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-number">95%</div>
-                        <div class="stat-label">Time spent waiting, not working</div>
-                        <div class="stat-actual">Your biggest opportunity</div>
-                    </div>
-                    <div class="stat">
-                        <div class="stat-number">8-12 years</div>
-                        <div class="stat-label">Faster to market with velocity</div>
-                        <div class="stat-actual">Patients can't wait that long</div>
-                    </div>
-                </div>
-                <p class="reality-text">
-                    Every day your organization spends in committee discussions, patients wait.
-                    Every week spent on approval chains, conditions progress.
-                    Every month devoted to "strategic planning," opportunities for healing disappear.
-                </p>
-                <a href="book.html" class="btn-outline on-dark">Learn How to Fix It →</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="cta-section">
-        <div class="container">
-            <div class="cta-content fade-in-up">
-                <h2>Start Your Transformation Monday Morning</h2>
-                <p>The choice is simple: Implement velocity or watch competitors who do leave you behind.</p>
-                <a href="assess.html" class="cta-primary large">Take the Assessment →</a>
-            </div>
-        </div>
-    </section>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
@@ -144,9 +185,8 @@
                 <div class="footer-section">
                     <h4>Resources</h4>
                     <ul>
-                        <li><a href="assess.html">Velocity Assessment</a></li>
-                        <li><a href="tools.html">Templates & Tools</a></li>
-                        <li><a href="book.html">The Books</a></li>
+                        <li><a href="index.html">The vibe coder's guide to the galaxy</a></li>
+                        <li><a href="velocity-framework-series.html">The Velocity Framework</a></li>
                         <li><a href="nemo.html">Nemo</a></li>
                         <li><a href="blog.html">Blog</a></li>
                     </ul>
@@ -159,6 +199,5 @@
         </div>
     </footer>
 
-    <script src="assets/js/parking-lot.js"></script>
 </body>
 </html>

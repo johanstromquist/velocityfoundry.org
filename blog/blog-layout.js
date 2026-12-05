@@ -15,9 +15,8 @@ const navigationHTML = `
                 <span>Velocity Foundry</span>
             </a>
             <ul class="nav-menu">
-                <li><a href="../assess.html">Assess</a></li>
-                <li><a href="../tools.html">Tools</a></li>
-                <li><a href="../book.html">Book</a></li>
+                <li><a href="../book.html">New Book</a></li>
+                <li><a href="../velocity-framework-series.html">Velocity Framework</a></li>
                 <li><a href="../nemo.html">Nemo</a></li>
                 <li><a href="../blog.html">Blog</a></li>
             </ul>
@@ -44,7 +43,8 @@ const footerHTML = `
                     <ul>
                         <li><a href="../assess.html">Velocity Assessment</a></li>
                         <li><a href="../tools.html">Templates & Tools</a></li>
-                        <li><a href="../book.html">The Book</a></li>
+                        <li><a href="../book.html">The vibe coder's guide to the galaxy</a></li>
+                        <li><a href="../velocity-framework-series.html">The Velocity Framework series</a></li>
                         <li><a href="../nemo.html">Nemo</a></li>
                         <li><a href="../blog.html">Blog</a></li>
                     </ul>
@@ -61,7 +61,8 @@ const footerHTML = `
 /**
  * Get published posts (respecting publish dates)
  */
-function getPublishedPosts(now) {
+function getPublishedPosts() {
+    const now = new Date();
     return posts.filter(post => {
         if (!post.publishDate) return true;
         const publishDate = parsePublishDate(post.publishDate);
@@ -84,8 +85,8 @@ function getCurrentPost() {
  * Get next and previous posts (from published posts only)
  * Previous = older post, Next = newer post (chronological reading)
  */
-function getAdjacentPosts(currentPost, now) {
-    const publishedPosts = getPublishedPosts(now);
+function getAdjacentPosts(currentPost) {
+    const publishedPosts = getPublishedPosts();
     const currentIndex = publishedPosts.findIndex(post => post.slug === currentPost.slug);
 
     return {
@@ -99,10 +100,10 @@ function getAdjacentPosts(currentPost, now) {
 /**
  * Generate post navigation HTML (next/previous links)
  */
-function generatePostNavigation(currentPost, now) {
+function generatePostNavigation(currentPost) {
     if (!currentPost) return '';
 
-    const { previous, next } = getAdjacentPosts(currentPost, now);
+    const { previous, next } = getAdjacentPosts(currentPost);
 
     let navHTML = '';
 
@@ -181,19 +182,20 @@ function initBlogLayout() {
             heroPlaceholder.outerHTML = generateHeroSection(currentPost);
         }
 
-        // Previous/next links depend on the server's time (see posts.js)
+        // Generate navigation HTML once
+        const navHTML = generatePostNavigation(currentPost);
+
+        // Inject top navigation (below hero) - same as bottom
         const topNavPlaceholder = document.getElementById('blog-top-nav');
+        if (topNavPlaceholder) {
+            topNavPlaceholder.innerHTML = navHTML;
+        }
+
+        // Inject bottom navigation (with next/prev)
         const bottomNavPlaceholder = document.getElementById('blog-bottom-nav');
-        getPublicationTime().then(clock => {
-            if (!clock) {
-                if (topNavPlaceholder) topNavPlaceholder.innerHTML = `<p class="clock-error">${CLOCK_ERROR_TEXT}</p>`;
-                return;
-            }
-            if (clock.stale) showClockNotice(clock.time);
-            const navHTML = generatePostNavigation(currentPost, clock.time);
-            if (topNavPlaceholder) topNavPlaceholder.innerHTML = navHTML;
-            if (bottomNavPlaceholder) bottomNavPlaceholder.innerHTML = navHTML;
-        });
+        if (bottomNavPlaceholder) {
+            bottomNavPlaceholder.innerHTML = navHTML;
+        }
     }
 }
 

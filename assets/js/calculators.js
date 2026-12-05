@@ -1130,7 +1130,7 @@
 
                     <div class="result-actions" style="display: flex; gap: 1rem;">
                         <button id="restart-btn" class="btn-outline" style="flex: 1;">← Start Over</button>
-                        <a href="book.html" class="cta-primary" style="flex: 2; text-decoration: none; text-align: center; padding: 0.75rem;">Get Both Books →</a>
+                        <a href="velocity-framework-series.html" class="cta-primary" style="flex: 2; text-decoration: none; text-align: center; padding: 0.75rem;">Get Both Books →</a>
                     </div>
                 </div>
             `;
