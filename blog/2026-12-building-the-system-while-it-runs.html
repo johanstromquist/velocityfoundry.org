@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="When AI agents build and run the same system, design, build, test and operation happen at once. What that changes, what it does not, and the few hard limits that keep it safe.">
+    <title>Building the System While It Runs - Velocity Foundry</title>
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/animations.css">
+    <link rel="stylesheet" href="../assets/css/blog.css">
+</head>
+<body>
+    <div id="blog-nav"></div>
+    <div id="blog-hero"></div>
+
+    <article class="container" style="padding: 0 var(--space-md) var(--space-xl);">
+        <div class="post-nav" style="border-bottom: 2px solid var(--gray-200); padding-bottom: var(--space-sm); margin-bottom: var(--space-lg);" id="blog-top-nav"></div>
+
+        <div class="post-content">
+            <p>On the evening of 11 December, a game project in my agent fleet had five agents working when it should have had eight. Work was waiting. Agents were free. Nothing moved.</p>
+
+            <p>The cause was one rule in the software that hands out tasks, which the fleet also builds. An agent counted as busy if it owned any unfinished task at all, including future tasks that were still blocked, and almost every agent on that project owned a long list of those. One owned 958. An agent found the rule and wrote the fix, 80 added lines in two files including a test, and another agent reviewed it. It was live in under an hour from the diagnosis. At the first count after the restart, thirteen agents on that project were working.</p>
+
+            <p>I do not think anybody could have written the test for that fault in advance. It existed only because the fleet had run long enough, at a large enough scale, for task lists to grow that long. Earlier the same afternoon I had asked for the handout to work the way I wanted: the first free agent in a pool takes the next ready task, one each. The agents built that in a little over an hour. Putting the pools to work exposed two problems before the evening was out. One pool gave nine of its thirteen tasks to a single agent while the rest of the pool sat free. The second was the busy rule. After the restart, a third turned up: another route that still stacked tasks on one agent. All three appeared in use, after review and installation.</p>
+
+            <p>What I think is new about building software with agents is the order things happen in. The fleet's software changed 921 times between 11 October and 11 December, almost always as one merged pull request: about 15 changes a day for 62 days, and twenty on the 11th alone. Added up change by change, they add about 223,000 lines and remove about 56,000. Agents wrote, reviewed and installed nearly all of it while the same fleet worked on other projects, through the night as well. At that pace design, build, test and operation stop taking turns. They happen at once, and the system tells you what it needs by failing in use, mostly in ways nobody thought to specify.</p>
+
+            <p>The pace on its own has been done before. In February 2009 Timothy Fitz described how IMVU deployed new code to production about fifty times a day, with tests on every commit and automatic rollback when live metrics moved, and he wrote that the system had grown in response to new demands and post-mortems of failures. What IMVU did not have was workers that are themselves software, running in parallel through the night and improving the system they work inside. The handout fix was built by agents that depend on the handout. I know of no established practice for that, and I doubt anyone has settled what it should be.</p>
+
+            <h2>Where the cost went</h2>
+
+            <p>When an agent can write a fix in half an hour, what costs something is the decision around it: whether it removes the cause or moves the symptom, whether it is safe to install now, who loses work when the system restarts to load it. That evening my control agent first held the restart back so it would not cut off a long-running check, then brought it forward once the handout fix clearly mattered more than the one session that would lose its sign-in and need it renewed. Each call took seconds to carry out. Making it meant weighing what the system was doing for other people at that moment.</p>
+
+            <p>Most of what my control agent does is this kind of weighing, and so is most of what I do. I do not read fifteen changes a day. I set the rules for how they are made, and I decide what cannot be undone.</p>
+
+            <p>I have also stopped trusting my own sense of how fast things are going. In a randomised trial published by METR in July 2025, experienced open-source developers took 19% longer to finish real tasks when they were allowed to use AI tools, and believed afterwards that the tools had made them about 20% faster. METR's 2026 follow-up leans the other way, with estimates that are still uncertain. I go by counts instead: finished tasks and working agents, before and after a change.</p>
+
+            <h2>What the fleet remembers</h2>
+
+            <p>Most agents in my fleet are persistent. The same agent works on the same project for weeks, and its working context carries over from one task to the next. When its conversation grows too long it is compacted: the agent carries on from a summary, together with a verbatim record of what it was asked and what it answered. Each agent also writes memory files, short notes of one fact each, and an index of them is loaded whenever it starts. The Claude agents alone hold about 3,800 of these files, and about 2,000 were written or changed in the last two months.</p>
+
+            <p>All of that memory belongs to one agent. A summary keeps what seemed important when it was written and drops the rest, and a memory file helps only the agent that wrote it. A lesson that every agent needs goes into the instructions every agent starts with. On 1 November one agent's script checked GitHub in a loop, used up the allowance of requests that every agent shares, and stopped all of them for 30 minutes. The rule that came out of it is short: wait for GitHub results only with a tool that is notified of changes, and never check on a timer. Every agent reads that rule at the start of every session, including agents created weeks later, so none of them needs to have been there.</p>
+
+            <p>I have come to think that rules like that one carry more of the fleet's knowledge than its code does. Code is cheap now; the handout fix took under an hour to write and review. An incident cannot be rerun to learn its lesson a second time. In a human team the lesson lives with whoever was on call that night, and it leaves when they do. Here it lives in a sentence every agent reads. The sentences have a cost of their own. Some turn out to be wrong, and they accumulate, so part of my job is deleting the ones that no longer prevent anything and turning down new process that would slow delivery without stopping a real failure.</p>
+
+            <h2>A few hard limits</h2>
+
+            <p>A system that changes itself fifteen times a day can break itself fifteen times a day, and mine has. One script stopped every agent for half an hour in November, and one rule in the handout left a project at five agents working out of eight. The fleet's own coding report counts the lines added by commits through my GitHub account across 98 repositories in the year to 12 December 2026: 10,727,682, or 29,311 a day. That is 234 times the 125 lines a day that Steve McConnell's <em>Code Complete</em> gave in 2004 as the upper estimate for a programmer on a small project. Lines of code are a rough measure, and the count includes everything the agents commit through my account. Still, nobody can read that much code, so whatever keeps the system safe has to apply to every change on its own.</p>
+
+            <p>The fleet answers with a handful of limits that apply to every change, and very few approval steps. The agent that wrote a change never approves it, and the review covers the exact code that lands. Every change is built and tested in its own copy of the code, never in the running one. Anything that cannot be undone, such as deleting production data or changing a live database's structure, waits for an explicit release, and the ones that matter most come to me. Tests never run against live data. And changes stay small. The median change in those two months touched about 156 lines, counting additions and removals, and nine in ten touched fewer than about 630. The handout fix was 80 lines, small enough to write, review, install and check inside an hour.</p>
+
+            <h2>What got thrown away</h2>
+
+            <p>The 56,000 removed lines bothered me. They could mean steady improvement, or they could mean the fleet builds things before anyone knows whether they are needed and then tears them out. The git history can tell the two apart well enough, so I went through it.</p>
+
+            <p>About 33,000 of the removed lines already existed before 11 October. The other 23,000 or so were written during the two months and then removed or rewritten before they ended. Put the other way, roughly one line in ten written in the period did not survive it. That figure counts a rewritten line as a removed one, so it includes ordinary editing as well as real rework.</p>
+
+            <p>The largest single removal was deliberate. On 4 December one change took out almost 20,000 lines, about a third of everything removed in the two months, and added about 1,800. It replaced the fleet's own message-delivery queues with the input the agent runtimes already provide. Most of what went, about 12,600 lines, were tests for the old queues, and almost all of it came from files older than the period. I want more removals like that one: a mechanism we built ourselves, retired because the platform underneath already does the job.</p>
+
+            <p>The clear waste is much smaller. Twenty-two files were created and deleted within the two months, about 2,750 lines, a little over 1% of everything written. A 495-line task monitor lasted two days before task owners were woken from recorded events instead. Size limits for the nightly consolidation of the fleet's rules went in and came out on the same day. Only 3 of the 921 changes were reverts. Nearly half of all the added lines, about 102,000, were tests.</p>
+
+            <p>None of this says whether the code that stayed is good; line counts only show what was thrown away. In 1975 Fred Brooks told software teams to plan to throw one version away, because they would anyway. Twenty years later he withdrew the advice, because it assumed the sequential, waterfall way of building software, and argued for growing a system step by step. My fleet grows its system that way.</p>
+
+            <p>I no longer think the way to build this kind of software is to get it right before it runs. I do not think anyone could have specified the busy rule's fault, and once it showed itself the fleet fixed it in under an hour. What could be decided in advance were the limits: a second agent reviews every change, every build happens away from the running system, no test touches live data, changes stay small, and nothing irreversible happens without an explicit release. Inside those limits, the fastest way to learn what the system needs is to run it, watch where it fails, and write down what each failure taught. The code is the part that gets replaced: about one line in ten that the fleet writes is removed or rewritten within two months. The rules and the limits are what last, and they are what I am building. If you work with agents and still treat the code as the asset and the incidents as interruptions, you have it the wrong way round.</p>
+
+        </div>
+
+        <div class="post-nav" id="blog-bottom-nav"></div>
+    </article>
+
+    <div id="blog-footer"></div>
+    <script src="posts.js"></script>
+    <script src="blog-layout.js"></script>
+</body>
+</html>

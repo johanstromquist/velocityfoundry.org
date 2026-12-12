@@ -61,15 +61,6 @@ function showClockNotice(time) {
 
 const posts = [
     {
-        slug: '2026-12-directing-a-team-of-agents',
-        title: 'Directing a Team of Agents',
-        date: '2026-12-03',
-        publishDate: '2026-12-03T21:30:00+01:00',
-        excerpt: 'How I work with teams of AI agents: one conversation with a control agent, a workflow agreed in advance, and orchestrators that check the work. Why I built Nemo.',
-        readTime: '5 min',
-        image: 'assets/images/nemo_launch.png'
-    },
-    {
         slug: '2027-01-fail-where-someone-will-see-it',
         title: 'Fail Where Someone Will See It',
         date: '2027-01-18',
@@ -169,6 +160,15 @@ const posts = [
         image: 'assets/images/level_cupful.png'
     },
     {
+        slug: '2026-12-building-the-system-while-it-runs',
+        title: 'Building the System While It Runs',
+        date: '2026-12-12',
+        publishDate: '2026-12-12T12:00:00+01:00',
+        excerpt: 'When AI agents build and run the same system, design, build, test and operation happen at once, and the faults show up in use. The code gets replaced; the written rules and a few hard limits are what last.',
+        readTime: '10 min',
+        image: 'assets/images/building_while_it_runs.png'
+    },
+    {
         slug: '2026-11-the-interface-should-tell-you-what-to-do',
         title: 'The Interface Should Tell You What to Do',
         date: '2026-12-09',
@@ -185,6 +185,15 @@ const posts = [
         excerpt: 'The shipping container changed world trade only after its edges became standard. A reusable part becomes useful to everyone when other people and systems can use it too, and an agent will build a one-off unless someone asks for the brick.',
         readTime: '4 min',
         image: 'assets/images/standard_box.png'
+    },
+    {
+        slug: '2026-12-directing-a-team-of-agents',
+        title: 'Directing a Team of Agents',
+        date: '2026-12-03',
+        publishDate: '2026-12-03T21:30:00+01:00',
+        excerpt: 'How I work with teams of AI agents: one conversation with a control agent, a workflow agreed in advance, and orchestrators that check the work. Why I built Nemo.',
+        readTime: '5 min',
+        image: 'assets/images/nemo_launch.png'
     },
     {
         slug: '2026-12-give-every-experiment-a-way-back',
